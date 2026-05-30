@@ -1202,12 +1202,10 @@ class ManipulationRobot(BaseRobot):
         """
         arm = self.default_arm if arm == "default" else arm
         # First, make sure start and end grasp points exist (i.e.: aren't None)
-        assert (
-            self.assisted_grasp_start_points[arm] is not None
-        ), "In order to use assisted grasping, assisted_grasp_start_points must not be None!"
-        assert (
-            self.assisted_grasp_end_points[arm] is not None
-        ), "In order to use assisted grasping, assisted_grasp_end_points must not be None!"
+        if arm not in self.assisted_grasp_start_points or self.assisted_grasp_start_points[arm] is None:
+            return set()
+        if arm not in self.assisted_grasp_end_points or self.assisted_grasp_end_points[arm] is None:
+            return set()
 
         # Iterate over all start and end grasp points and calculate their x,y,z positions in the world frame
         # (per arm appendage)
